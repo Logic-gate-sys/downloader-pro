@@ -1,26 +1,33 @@
+/* app/globals.css */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* 1. Custom High-End Palette (Using OKLCH for better gradients) */
+  --color-brand-primary: oklch(65% 0.25 260);
+  --color-brand-secondary: oklch(70% 0.15 190);
+  --color-accent: oklch(60% 0.3 340);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* 2. Professional Typography */
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Cal Sans", "Inter", sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* 3. Custom Spacing & Smooth Corners */
+  --spacing-18: 4.5rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2.25rem;
+
+  /* 4. Custom Animations for "Robust" Feel */
+  --animate-float: float 3s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Base styles using our new tokens */
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-50 font-sans antialiased;
+  }
 }
